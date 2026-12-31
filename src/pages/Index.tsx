@@ -7,9 +7,10 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { SEO } from '@/components/SEO';
+import voeux2027 from '@/assets/IMH_Voeux_2027_v4.png.asset.json';
 
 const Index = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const sections = [
     {
@@ -48,7 +49,43 @@ const Index = () => {
       <SEO title={"Mandjara Heritage | Patrimoine Bamoun, Nso', Bafia"} description={"Préserver et transmettre le patrimoine culturel des peuples Mandjara — Bamoun, Nso' et Bafia. Organisation internationale basée au Canada."} />
       <main>
         <HeroSection />
-        
+
+        {/* Vœux 2027 */}
+        <section aria-label={language === 'fr' ? 'Meilleurs vœux 2027' : 'Best wishes for 2027'} className="py-16 lg:py-24 bg-heritage-sand/40">
+          <div className="container mx-auto px-4 lg:px-8">
+            <motion.figure
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="max-w-5xl mx-auto"
+            >
+              <a
+                href={voeux2027.url}
+                target="_blank"
+                rel="noreferrer"
+                className="block shadow-heritage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heritage-gold focus-visible:ring-offset-4"
+                aria-label={language === 'fr' ? 'Ouvrir le message de vœux 2027 en grand' : 'Open the 2027 greetings message in full size'}
+              >
+                <img
+                  src={voeux2027.url}
+                  alt={language === 'fr'
+                    ? "Meilleurs vœux 2027 d’International Mandjara Heritage — message de Dre Laurentine Mouchingam Mefire Nguwuo' Petuenju', fondatrice et présidente"
+                    : "Best wishes for 2027 from International Mandjara Heritage — message from Dr. Laurentine Mouchingam Mefire Nguwuo' Petuenju', founder and president"}
+                  width={1440}
+                  height={1920}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto object-contain"
+                />
+              </a>
+              <figcaption className="text-center text-sm text-muted-foreground mt-4">
+                {language === 'fr' ? 'Cliquez sur le visuel pour l’agrandir.' : 'Click the image to enlarge it.'}
+              </figcaption>
+            </motion.figure>
+          </div>
+        </section>
+
         {/* Quick Navigation Cards */}
         <section className="py-24 lg:py-32 bg-gradient-to-b from-background to-heritage-sand/30">
           <div className="container mx-auto px-4 lg:px-8">
