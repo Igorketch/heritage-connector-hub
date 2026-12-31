@@ -23,6 +23,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -59,6 +60,7 @@ export type Database = {
           title_fr: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cover_url?: string | null
           created_at?: string
@@ -110,6 +112,7 @@ export type Database = {
           title_fr: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           caption_en?: string | null
           caption_fr?: string | null
@@ -149,6 +152,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -185,6 +189,7 @@ export type Database = {
           updated_at: string
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           cover_url?: string | null
@@ -223,9 +228,9 @@ export type Database = {
       }
       team_members: {
         Row: {
-          achievements: Json
-          bio_en: Json
-          bio_fr: Json
+          achievements: NonNullable<Json>
+          bio_en: NonNullable<Json>
+          bio_fr: NonNullable<Json>
           category: Database["public"]["Enums"]["team_category"]
           created_at: string
           display_order: number
@@ -242,10 +247,11 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          achievements?: Json
-          bio_en?: Json
-          bio_fr?: Json
+          achievements?: NonNullable<Json>
+          bio_en?: NonNullable<Json>
+          bio_fr?: NonNullable<Json>
           category: Database["public"]["Enums"]["team_category"]
           created_at?: string
           display_order?: number
@@ -263,9 +269,9 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          achievements?: Json
-          bio_en?: Json
-          bio_fr?: Json
+          achievements?: NonNullable<Json>
+          bio_en?: NonNullable<Json>
+          bio_fr?: NonNullable<Json>
           category?: Database["public"]["Enums"]["team_category"]
           created_at?: string
           display_order?: number
@@ -291,6 +297,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
