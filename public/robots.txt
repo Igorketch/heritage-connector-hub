@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://heritage-connector-hub.lovable.app/sitemap.xml
+Sitemap: https://internationalmandjaraheritage.org/sitemap.xml
