@@ -1,10 +1,88 @@
-RewriteEngine On
+# ----------------------------------------------------------------------
+# 0. FORCER HTTPS
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
 
-# Forcer HTTPS
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+# ----------------------------------------------------------------------
+# 1. ROUTING POUR SPA (LOVABLE / REACT) - INDISPENSABLE
+# Redirige toutes les requêtes vers l'index.html pour laisser React gérer les routes
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # Si le fichier ou dossier demandé existe réellement, on le sert normalement
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  
+  # Sinon, on redirige tout vers l'index.html principal
+  RewriteRule . /index.html [L]
+</IfModule>
 
-# Site à page unique : renvoyer les adresses inconnues vers index.html
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ /index.html [L]
+# ----------------------------------------------------------------------
+# 2. SÉCURITÉ DE BASE
+# ----------------------------------------------------------------------
+# Désactiver le listage automatique des fichiers dans les dossiers
+Options -Indexes
+
+# Bloquer l'accès au fichier .htaccess lui-même
+<Files .htaccess>
+  Order allow,deny
+  Deny from all
+</Files>
+
+# Bloquer l'accès au fichier de suivi du déploiement automatique
+<Files ".ftp-deploy-sync-state.json">
+  Order allow,deny
+  Deny from all
+</Files>
+
+# ----------------------------------------------------------------------
+# 3. COMPRESSION DES FICHIERS
+# ----------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+  AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml image/svg+xml
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 4. MISE EN CACHE DES RESSOURCES STATIQUES (OPTIMISATION DES PERFORMANCES)
+# ----------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+
+  # Page principale : toujours redemandée au serveur, pour que les mises à jour apparaissent
+  ExpiresByType text/html "access plus 0 seconds"
+
+  # Fichiers de référencement : courte durée
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/xml "access plus 1 day"
+  ExpiresByType text/plain "access plus 1 day"
+
+  # Scripts et styles : le nom change à chaque build, on peut les garder longtemps
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+
+  # Images et médias
+  ExpiresByType image/jpg "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+
+  # Logo et icône : le nom ne change pas, donc cache court
+  <FilesMatch "^(logo-mandjara-white\.png|favicon\.ico)$">
+    ExpiresDefault "access plus 1 week"
+  </FilesMatch>
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# This domain inherits the “PHP” package.
+# php -- END cPanel-generated handler, do not edit
